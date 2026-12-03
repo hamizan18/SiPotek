@@ -26,16 +26,16 @@
     <div class="text-xs text-gray-500 mt-2 font-medium">Periode aktif: {{ now()->locale('id')->translatedFormat('F Y') }} · Cabang: Apotek Mandiri Lhokseumawe</div>
 </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="sp-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
     @foreach($cards as [$judul, $desk, $url, $btn, $allowed])
         @if(in_array($role, $allowed, true))
-        <div class="sp-card p-5 flex flex-col justify-between hover:border-[#0D9488] transition">
+        <div class="sp-card sp-card-hover p-5 flex flex-col justify-between">
             <div>
                 <h2 class="text-base font-bold text-[#1F2937]">{{ $judul }}</h2>
                 <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">{{ $desk }}</p>
             </div>
             <div class="mt-5">
-                <a href="{{ $url }}" class="sp-btn-secondary h-9 text-xs">{{ $btn }}</a>
+                <a href="{{ $url }}" class="sp-btn-secondary h-9 text-xs">{{ $btn }} →</a>
             </div>
         </div>
         @endif

@@ -15,8 +15,8 @@
 </div>
 
 {{-- Summary Cards --}}
-<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-    <div class="sp-card p-5">
+<div class="sp-stagger grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+    <div class="sp-card sp-card-hover p-5">
         <div class="text-xs text-gray-500 font-medium">Pembelian bulan ini</div>
         <div class="text-2xl font-bold text-[#1F2937] mt-1.5">{{ Format::rupiah($pembelianBulanIni) }}</div>
         <div class="text-xs text-gray-500 mt-1">{{ $jumlahFakturBulanIni }} faktur · {{ now()->locale('id')->translatedFormat('F Y') }}</div>

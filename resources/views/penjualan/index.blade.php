@@ -150,6 +150,14 @@
                     </div>
                 </div>
 
+                {{-- Quick Cash Nominal Pills --}}
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="quickPay('pas')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#E6F7F5] text-[#0D9488] hover:bg-teal-100 active:scale-95 transition cursor-pointer">Uang Pas</button>
+                    <button type="button" onclick="quickPay(20000)" class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 active:scale-95 transition cursor-pointer">Rp20.000</button>
+                    <button type="button" onclick="quickPay(50000)" class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 active:scale-95 transition cursor-pointer">Rp50.000</button>
+                    <button type="button" onclick="quickPay(100000)" class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 active:scale-95 transition cursor-pointer">Rp100.000</button>
+                </div>
+
                 <button type="submit" id="btnSubmitKasir" class="sp-btn-primary w-full h-11 text-sm">
                     ✓ Selesaikan pembayaran · <span id="btnTotalLabel">Rp0</span>
                 </button>
@@ -266,15 +274,15 @@ function renderCart() {
             if (o.wajib_resep) needResep = true;
             totalQty += item.jumlah;
             const sub = item.jumlah * o.harga_jual;
-            return `<div class="py-3 flex items-center justify-between gap-2 text-xs">
+            return `<div class="sp-cart-item-enter py-3 flex items-center justify-between gap-2 text-xs">
                 <div class="min-w-0">
                     <div class="font-semibold text-[#1F2937] truncate">${o.nama_obat}</div>
                     <div class="text-[11px] text-gray-500">${rp(o.harga_jual)} / ${o.satuan_kecil} ${o.wajib_resep ? '· <span class="text-red-600 font-semibold">Resep wajib</span>' : ''}</div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" onclick="changeQty('${o.id_obat}', -1)" class="w-6 h-6 rounded border border-gray-200 hover:bg-gray-100 font-bold">−</button>
-                    <span class="w-6 text-center font-semibold">${item.jumlah}</span>
-                    <button type="button" onclick="changeQty('${o.id_obat}', 1)" class="w-6 h-6 rounded border border-gray-200 hover:bg-gray-100 font-bold">+</button>
+                    <button type="button" onclick="changeQty('${o.id_obat}', -1)" class="w-6 h-6 rounded border border-gray-200 hover:bg-gray-100 active:scale-90 transition font-bold cursor-pointer">−</button>
+                    <span class="w-6 text-center font-semibold sp-pop">${item.jumlah}</span>
+                    <button type="button" onclick="changeQty('${o.id_obat}', 1)" class="w-6 h-6 rounded border border-gray-200 hover:bg-gray-100 active:scale-90 transition font-bold cursor-pointer">+</button>
                 </div>
                 <div class="text-right font-semibold w-24 shrink-0">${rp(sub)}</div>
             </div>`;
@@ -338,6 +346,22 @@ function renderTotals(syncBayar = false) {
     document.getElementById('txtTotal').textContent = rp(total);
     document.getElementById('btnTotalLabel').textContent = rp(total);
     document.getElementById('kembalianDisplay').value = rp(kembali);
+}
+
+function quickPay(val) {
+    let sub = 0;
+    cart.forEach(item => {
+        const o = CATALOG.find(x => x.id_obat === item.id_obat);
+        if (o) sub += item.jumlah * o.harga_jual;
+    });
+    const diskon = Math.min(parseFloat(document.getElementById('diskon').value) || 0, sub);
+    const total = Math.max(0, Math.round(sub - diskon));
+    const input = document.getElementById('jumlah_bayar');
+    input.value = val === 'pas' ? total : val;
+    input.classList.remove('sp-pop');
+    void input.offsetWidth;
+    input.classList.add('sp-pop');
+    renderTotals(false);
 }
 
 document.getElementById('searchObat').addEventListener('input', renderCatalog);

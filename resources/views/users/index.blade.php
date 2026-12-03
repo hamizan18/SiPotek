@@ -94,11 +94,11 @@
 </div>
 
 {{-- Modal Tambah / Edit User --}}
-<div id="userModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#E5E7EB]">
+<div id="userModal" onclick="if(event.target===this) spCloseModal('userModal')" class="sp-modal-backdrop hidden opacity-0 fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="sp-modal-panel bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#E5E7EB]">
         <div class="flex items-center justify-between mb-4">
             <h3 id="userModalTitle" class="text-lg font-semibold">Tambah Pengguna</h3>
-            <button type="button" onclick="document.getElementById('userModal').classList.add('hidden')" class="text-xl text-gray-400">&times;</button>
+            <button type="button" onclick="spCloseModal('userModal')" class="text-xl text-gray-400 hover:text-gray-700 cursor-pointer">&times;</button>
         </div>
         <form id="userForm" method="POST" action="{{ route('users.store') }}" class="space-y-3">
             @csrf
@@ -131,7 +131,7 @@
                 <input id="u_password" name="password" type="password" minlength="6" class="sp-input">
             </div>
             <div class="pt-2 flex justify-end gap-2">
-                <button type="button" onclick="document.getElementById('userModal').classList.add('hidden')" class="sp-btn-secondary">Batal</button>
+                <button type="button" onclick="spCloseModal('userModal')" class="sp-btn-secondary">Batal</button>
                 <button type="submit" class="sp-btn-primary">Simpan</button>
             </div>
         </form>
@@ -139,15 +139,15 @@
 </div>
 
 {{-- Modal Reset Sandi --}}
-<div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-[#E5E7EB]">
+<div id="resetModal" onclick="if(event.target===this) spCloseModal('resetModal')" class="sp-modal-backdrop hidden opacity-0 fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="sp-modal-panel bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-[#E5E7EB]">
         <h3 class="text-lg font-semibold mb-1">Reset Kata Sandi</h3>
         <p id="resetUserLabel" class="text-xs text-gray-500 mb-4"></p>
         <form id="resetForm" method="POST" class="space-y-3">
             @csrf @method('PUT')
             <div><label class="sp-label">Kata Sandi Baru *</label><input name="new_password" type="password" required minlength="6" class="sp-input"></div>
             <div class="flex justify-end gap-2 pt-2">
-                <button type="button" onclick="document.getElementById('resetModal').classList.add('hidden')" class="sp-btn-secondary">Batal</button>
+                <button type="button" onclick="spCloseModal('resetModal')" class="sp-btn-secondary">Batal</button>
                 <button type="submit" class="sp-btn-primary">Reset sandi</button>
             </div>
         </form>
@@ -165,7 +165,7 @@ function openUserModal() {
     document.getElementById('u_status').value = 'Aktif';
     document.getElementById('u_passWrap').classList.remove('hidden');
     document.getElementById('u_password').required = true;
-    document.getElementById('userModal').classList.remove('hidden');
+    spOpenModal('userModal');
 }
 function editUser(u) {
     document.getElementById('userModalTitle').textContent = 'Edit Pengguna';
@@ -179,12 +179,12 @@ function editUser(u) {
     document.getElementById('u_status').value = u.status || 'Aktif';
     document.getElementById('u_passWrap').classList.add('hidden');
     document.getElementById('u_password').required = false;
-    document.getElementById('userModal').classList.remove('hidden');
+    spOpenModal('userModal');
 }
 function openResetModal(id, nama) {
     document.getElementById('resetUserLabel').textContent = 'Atur ulang sandi akun: ' + nama;
     document.getElementById('resetForm').action = '{{ url("/pengguna") }}/' + id + '/reset-password';
-    document.getElementById('resetModal').classList.remove('hidden');
+    spOpenModal('resetModal');
 }
 </script>
 @endpush

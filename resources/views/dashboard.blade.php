@@ -9,59 +9,59 @@
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
     <div>
         <h1 class="text-[26px] font-semibold text-[#1F2937] leading-tight">Dashboard operasional</h1>
-        <p class="text-sm text-gray-500 mt-1">Selamat datang, {{ auth()->user()->nama }}. Berikut ringkasan operasional apotek hari ini.</p>
+        <p class="text-sm text-gray-500 mt-1">Selamat datang, {{ auth()->user()->nama }}. Berikut ringkasan operasional Apotek Mandiri Lhokseumawe hari ini.</p>
     </div>
-    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-[#E5E7EB] text-xs font-medium text-gray-700 self-start">
+    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-[#E5E7EB] text-xs font-medium text-gray-700 self-start shadow-2xs">
         <svg class="w-4 h-4 text-[#0D9488]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         <span>Hari ini, {{ now()->locale('id')->translatedFormat('d M Y') }}</span>
     </div>
 </div>
 
-{{-- KPI Cards --}}
-<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-    <div class="sp-card p-5">
+{{-- KPI Cards with Stagger + CountUp + Hover Lift --}}
+<div class="sp-stagger grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+    <div class="sp-card sp-card-hover p-5">
         <div class="flex items-center justify-between text-xs text-gray-500 font-medium">
             <span>Penjualan hari ini</span>
-            <span class="text-[#0D9488]">
+            <span class="w-7 h-7 rounded-lg bg-[#E6F7F5] text-[#0D9488] flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h.01"/></svg>
             </span>
         </div>
-        <div class="text-2xl font-bold text-[#1F2937] mt-2">{{ Format::rupiah($penjualanHariIni) }}</div>
+        <div class="text-2xl font-bold text-[#1F2937] mt-2" data-countup="{{ round($penjualanHariIni) }}" data-prefix="Rp">{{ Format::rupiah($penjualanHariIni) }}</div>
         <div class="text-xs mt-1.5 {{ $deltaHariIni >= 0 ? 'text-emerald-600' : 'text-red-600' }} font-medium">
             {{ $deltaHariIni >= 0 ? '↑' : '↓' }} {{ abs($deltaHariIni) }}% dibanding kemarin
         </div>
     </div>
 
-    <div class="sp-card p-5">
+    <div class="sp-card sp-card-hover p-5">
         <div class="flex items-center justify-between text-xs text-gray-500 font-medium">
             <span>Transaksi hari ini</span>
-            <span class="text-[#0D9488]">
+            <span class="w-7 h-7 rounded-lg bg-[#E6F7F5] text-[#0D9488] flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
             </span>
         </div>
-        <div class="text-2xl font-bold text-[#1F2937] mt-2">{{ $transaksiHariIni }}</div>
+        <div class="text-2xl font-bold text-[#1F2937] mt-2" data-countup="{{ $transaksiHariIni }}">{{ $transaksiHariIni }}</div>
         <div class="text-xs text-gray-500 mt-1.5">Rata-rata {{ Format::rupiah($rataTransaksi) }} / transaksi</div>
     </div>
 
-    <div class="sp-card p-5">
+    <div class="sp-card sp-card-hover p-5">
         <div class="flex items-center justify-between text-xs text-gray-500 font-medium">
             <span>Obat stok menipis</span>
-            <span class="text-amber-500">
+            <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
             </span>
         </div>
-        <div class="text-2xl font-bold text-[#1F2937] mt-2">{{ $obatStokMenipis }}</div>
+        <div class="text-2xl font-bold text-[#1F2937] mt-2" data-countup="{{ $obatStokMenipis }}" data-suffix=" obat">{{ $obatStokMenipis }} obat</div>
         <div class="text-xs text-amber-600 font-medium mt-1.5">Perlu pengadaan ulang</div>
     </div>
 
-    <div class="sp-card p-5">
+    <div class="sp-card sp-card-hover p-5">
         <div class="flex items-center justify-between text-xs text-gray-500 font-medium">
             <span>Mendekati kedaluwarsa</span>
-            <span class="text-amber-500">
+            <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
             </span>
         </div>
-        <div class="text-2xl font-bold text-[#1F2937] mt-2">{{ $segeraKedaluwarsa }} batch</div>
+        <div class="text-2xl font-bold text-[#1F2937] mt-2" data-countup="{{ $segeraKedaluwarsa }}" data-suffix=" batch">{{ $segeraKedaluwarsa }} batch</div>
         <div class="text-xs text-amber-600 font-medium mt-1.5">Dalam 90 hari ke depan</div>
     </div>
 </div>
@@ -78,18 +78,23 @@
             <span class="px-2.5 py-1 rounded-md bg-[#E6F7F5] text-[#0D9488] text-xs font-medium">7 hari terakhir</span>
         </div>
 
-        <div class="text-2xl font-bold text-[#1F2937] mb-5">{{ Format::rupiah($total7Hari) }}</div>
+        <div class="text-2xl font-bold text-[#1F2937] mb-5" data-countup="{{ round($total7Hari) }}" data-prefix="Rp">{{ Format::rupiah($total7Hari) }}</div>
 
-        <div class="h-44 flex items-end justify-between gap-3 pt-4 border-b border-gray-100 pb-2">
-            @foreach($tren7Hari as $bar)
+        <div class="h-48 flex items-end justify-between gap-3 pt-6 border-b border-gray-100 pb-2">
+            @foreach($tren7Hari as $idx => $bar)
                 @php
-                    $pct = $maxHarian > 0 ? max(8, round(($bar['total'] / $maxHarian) * 100)) : 8;
+                    $pct = $maxHarian > 0 ? max(10, round(($bar['total'] / $maxHarian) * 100)) : 10;
                 @endphp
-                <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
-                    <div class="text-[10px] font-medium text-gray-500 opacity-80 group-hover:opacity-100">
+                <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group relative">
+                    {{-- Hover Floating Tooltip --}}
+                    <div class="pointer-events-none opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:-translate-y-2 transition-all duration-200 absolute -top-2 z-10 px-2.5 py-1 rounded-lg bg-[#123B3A] text-white text-[11px] font-semibold whitespace-nowrap shadow-md">
+                        {{ Format::rupiah($bar['total']) }}
+                    </div>
+                    <div class="text-[10px] font-medium text-gray-400 group-hover:text-[#0D9488] transition">
                         {{ $bar['total'] > 0 ? number_format($bar['total'] / 1000, 0, ',', '.').'rb' : '0' }}
                     </div>
-                    <div class="w-full max-w-[54px] rounded-t-lg transition-all {{ $bar['is_today'] ? 'bg-[#0D9488]' : 'bg-[#B2DFDB] group-hover:bg-[#80CBC4]' }}" style="height: {{ $bar['total'] > 0 ? $pct : 6 }}%"></div>
+                    <div class="sp-bar-animate w-full max-w-[54px] rounded-t-lg transition-all duration-200 cursor-pointer {{ $bar['is_today'] ? 'bg-[#0D9488] group-hover:bg-[#0F766E]' : 'bg-[#B2DFDB] group-hover:bg-[#0D9488]/80' }}"
+                         style="height: {{ $bar['total'] > 0 ? $pct : 6 }}%; animation-delay: {{ $idx * 65 }}ms"></div>
                 </div>
             @endforeach
         </div>
@@ -107,7 +112,7 @@
             <p class="text-xs text-gray-500 mt-0.5 mb-4">Prioritaskan tindak lanjut hari ini</p>
 
             <div class="space-y-2.5">
-                <a href="{{ in_array(auth()->user()->role, ['Admin', 'Apoteker']) ? route('persediaan.pemantauan') : route('penjualan.index') }}" class="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-amber-200 hover:bg-amber-50/40 transition">
+                <a href="{{ in_array(auth()->user()->role, ['Admin', 'Apoteker']) ? route('persediaan.pemantauan') : route('penjualan.index') }}" class="group flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-amber-200 hover:bg-amber-50/50 hover:translate-x-0.5 transition-all duration-200">
                     <div class="flex items-center gap-3">
                         <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xs font-bold">!</span>
                         <div>
@@ -115,10 +120,10 @@
                             <div class="text-[11px] text-gray-500">{{ $obatStokMenipis }} obat di bawah batas minimum</div>
                         </div>
                     </div>
-                    <span class="text-gray-400 text-xs">›</span>
+                    <span class="text-gray-400 text-xs group-hover:translate-x-1 transition-transform">›</span>
                 </a>
 
-                <a href="{{ in_array(auth()->user()->role, ['Admin', 'Apoteker']) ? route('persediaan.pemantauan') : route('penjualan.index') }}" class="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-amber-200 hover:bg-amber-50/40 transition">
+                <a href="{{ in_array(auth()->user()->role, ['Admin', 'Apoteker']) ? route('persediaan.pemantauan') : route('penjualan.index') }}" class="group flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-amber-200 hover:bg-amber-50/50 hover:translate-x-0.5 transition-all duration-200">
                     <div class="flex items-center gap-3">
                         <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xs font-bold">ED</span>
                         <div>
@@ -126,10 +131,10 @@
                             <div class="text-[11px] text-gray-500">{{ $segeraKedaluwarsa }} batch dalam ≤ 90 hari</div>
                         </div>
                     </div>
-                    <span class="text-gray-400 text-xs">›</span>
+                    <span class="text-gray-400 text-xs group-hover:translate-x-1 transition-transform">›</span>
                 </a>
 
-                <a href="{{ in_array(auth()->user()->role, ['Admin', 'Apoteker']) ? route('persediaan.pemantauan') : route('penjualan.index') }}" class="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-red-200 hover:bg-red-50/40 transition">
+                <a href="{{ in_array(auth()->user()->role, ['Admin', 'Apoteker']) ? route('persediaan.pemantauan') : route('penjualan.index') }}" class="group flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-red-200 hover:bg-red-50/50 hover:translate-x-0.5 transition-all duration-200">
                     <div class="flex items-center gap-3">
                         <span class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center text-xs font-bold">×</span>
                         <div>
@@ -137,11 +142,11 @@
                             <div class="text-[11px] text-gray-500">{{ $batchKedaluwarsa }} batch diblokir dari penjualan</div>
                         </div>
                     </div>
-                    <span class="text-gray-400 text-xs">›</span>
+                    <span class="text-gray-400 text-xs group-hover:translate-x-1 transition-transform">›</span>
                 </a>
 
                 @if(auth()->user()->isAdmin())
-                <a href="{{ route('hutang.index') }}" class="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-red-200 hover:bg-red-50/40 transition">
+                <a href="{{ route('hutang.index') }}" class="group flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-red-200 hover:bg-red-50/50 hover:translate-x-0.5 transition-all duration-200">
                     <div class="flex items-center gap-3">
                         <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-xs font-bold">Rp</span>
                         <div>
@@ -149,7 +154,7 @@
                             <div class="text-[11px] text-gray-500">{{ $hutangJatuhTempo }} faktur terlambat bayar</div>
                         </div>
                     </div>
-                    <span class="text-gray-400 text-xs">›</span>
+                    <span class="text-gray-400 text-xs group-hover:translate-x-1 transition-transform">›</span>
                 </a>
                 @endif
             </div>
@@ -187,7 +192,7 @@
             </thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($transaksiTerbaru as $trx)
-                <tr class="hover:bg-gray-50/70 transition">
+                <tr class="hover:bg-[#F0FDFA]/60 transition">
                     <td class="px-5 py-3.5 font-semibold text-[#123B3A]">
                         <a href="{{ route('penjualan.show', $trx->id_penjualan) }}" class="hover:text-[#0D9488] hover:underline">{{ $trx->id_penjualan }}</a>
                     </td>

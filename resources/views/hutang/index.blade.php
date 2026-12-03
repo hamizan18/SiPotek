@@ -15,8 +15,8 @@
 </div>
 
 {{-- Summary KPI --}}
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-    <div class="sp-card p-5">
+<div class="sp-stagger grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+    <div class="sp-card sp-card-hover p-5">
         <div class="text-xs text-gray-500 font-medium">Total hutang belum lunas</div>
         <div class="text-2xl font-bold text-[#1F2937] mt-1.5">{{ Format::rupiah($totalHutang) }}</div>
         <div class="text-xs text-gray-500 mt-1">{{ $jumlahFakturBelumLunas }} faktur belum lunas</div>

@@ -92,8 +92,8 @@
 </div>
 
 {{-- Modal Tambah/Edit Distributor --}}
-<div id="distModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-[#E5E7EB]">
+<div id="distModal" onclick="if(event.target===this) closeDistModal()" class="sp-modal-backdrop hidden opacity-0 fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="sp-modal-panel bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-[#E5E7EB]">
         <div class="flex items-center justify-between mb-4">
             <h3 id="distModalTitle" class="text-lg font-semibold text-[#1F2937]">Tambah Distributor</h3>
             <button type="button" onclick="closeDistModal()" class="text-gray-400 hover:text-gray-700 text-xl">&times;</button>
@@ -167,7 +167,7 @@ function openDistModal() {
     ['d_nama','d_kontak','d_telp','d_email','d_kota','d_alamat','d_rek','d_an'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('d_termin').value = 30;
     document.getElementById('d_status').value = 'Aktif';
-    document.getElementById('distModal').classList.remove('hidden');
+    spOpenModal('distModal');
 }
 function editDist(d) {
     document.getElementById('distModalTitle').textContent = 'Edit Distributor';
@@ -183,10 +183,10 @@ function editDist(d) {
     document.getElementById('d_rek').value = d.rekening_bank || '';
     document.getElementById('d_an').value = d.atas_nama_rekening || '';
     document.getElementById('d_status').value = d.status || 'Aktif';
-    document.getElementById('distModal').classList.remove('hidden');
+    spOpenModal('distModal');
 }
 function closeDistModal() {
-    document.getElementById('distModal').classList.add('hidden');
+    spCloseModal('distModal');
 }
 </script>
 @endpush
