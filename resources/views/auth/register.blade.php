@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Akun — SiPotek Lhokseumawe</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/sipotek-icon.png') }}">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/sipotek-icon.png') }}">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -15,12 +18,8 @@
         <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#0D9488]/15 blur-2xl pointer-events-none"></div>
 
         <div class="relative flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-xs">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
-                    <rect x="9.5" y="3" width="5" height="18" rx="1.5" fill="#0D9488"/>
-                    <rect x="3" y="9.5" width="18" height="5" rx="1.5" fill="#16A34A"/>
-                    <circle cx="12" cy="12" r="2.2" fill="#123B3A"/>
-                </svg>
+            <div class="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-xs overflow-hidden">
+                <img src="{{ asset('images/sipotek-icon.png') }}" alt="Logo SiPotek" class="w-full h-full object-contain">
             </div>
             <div>
                 <div class="text-base font-bold leading-tight">SiPotek</div>

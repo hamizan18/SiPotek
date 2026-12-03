@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') — SiPotek Lhokseumawe</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/sipotek-icon.png') }}">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/sipotek-icon.png') }}">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -33,12 +36,8 @@
             {{-- Brand --}}
             <div class="px-5 py-4 flex items-center gap-3 border-b border-[#F3F4F6]">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 group">
-                    <div class="w-9 h-9 rounded-xl bg-white border border-[#E5E7EB] shadow-xs flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:border-[#0D9488]/40">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-                            <rect x="9.5" y="3" width="5" height="18" rx="1.5" fill="#0D9488"/>
-                            <rect x="3" y="9.5" width="18" height="5" rx="1.5" fill="#16A34A"/>
-                            <circle cx="12" cy="12" r="2.2" fill="#123B3A"/>
-                        </svg>
+                    <div class="w-9 h-9 rounded-xl bg-white border border-[#E5E7EB] shadow-xs flex items-center justify-center p-1 overflow-hidden transition-transform duration-200 group-hover:scale-105 group-hover:border-[#0D9488]/40">
+                        <img src="{{ asset('images/sipotek-icon.png') }}" alt="Logo SiPotek" class="w-full h-full object-contain">
                     </div>
                     <div>
                         <div class="text-[15px] font-bold text-[#123B3A] leading-tight">SiPotek</div>

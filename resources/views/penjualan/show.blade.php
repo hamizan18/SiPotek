@@ -95,6 +95,7 @@
 
             <div class="border border-gray-200 rounded-xl p-5 bg-white font-mono text-xs max-w-[340px] mx-auto">
                 <div class="text-center pb-3 border-b border-dashed border-gray-300">
+                    <img src="{{ asset('images/sipotek-icon.png') }}" alt="Logo SiPotek" class="w-9 h-9 mx-auto mb-1.5 object-contain">
                     <div class="text-base font-bold text-[#123B3A]">SiPotek</div>
                     <div class="text-[11px] font-semibold">Apotek Mandiri Lhokseumawe</div>
                     <div class="text-[10px] text-gray-500">Jl. Merdeka No. 18, Lhokseumawe · 0645-41280</div>
