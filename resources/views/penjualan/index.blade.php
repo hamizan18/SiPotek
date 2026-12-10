@@ -120,7 +120,7 @@
                     </div>
                     <div class="flex items-center justify-between gap-3">
                         <label class="text-gray-600" for="diskon">Diskon transaksi (Rp)</label>
-                        <input id="diskon" name="diskon" type="number" min="0" step="100" value="{{ old('diskon', $preloadResep['diskon'] ?? 0) }}" oninput="renderTotals()" class="sp-input w-36 text-right h-9">
+                        <input id="diskon" name="diskon" type="number" min="0" step="1" value="{{ old('diskon', $preloadResep['diskon'] ?? 0) }}" oninput="renderTotals()" class="sp-input w-36 text-right h-9">
                     </div>
                     <div class="pt-2 border-t border-gray-200 flex items-center justify-between">
                         <span class="font-semibold text-[#1F2937]">Total bayar</span>
@@ -142,7 +142,7 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="sp-label" for="jumlah_bayar">Uang diterima (Rp) *</label>
-                        <input id="jumlah_bayar" name="jumlah_bayar" type="number" min="0" step="100" value="0" oninput="renderTotals()" class="sp-input font-semibold">
+                        <input id="jumlah_bayar" name="jumlah_bayar" type="number" min="0" step="1" value="0" oninput="renderTotals()" class="sp-input font-semibold">
                     </div>
                     <div>
                         <label class="sp-label">Kembalian</label>

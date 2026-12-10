@@ -26,7 +26,7 @@
             </div>
             <div>
                 <label class="sp-label" for="jumlah">Jumlah (Rp) *</label>
-                <input id="jumlah" name="jumlah" type="number" min="1" step="100" required placeholder="150000" class="sp-input">
+                <input id="jumlah" name="jumlah" type="number" min="1" step="1" required placeholder="150000" class="sp-input">
             </div>
             <button type="submit" class="sp-btn-primary w-full">Simpan pengeluaran</button>
         </form>

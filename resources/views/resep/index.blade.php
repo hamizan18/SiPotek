@@ -78,7 +78,7 @@
                 </div>
                 <div class="flex items-center justify-between text-sm text-gray-600 gap-2">
                     <label for="rDiskon">Diskon (Rp)</label>
-                    <input id="rDiskon" name="diskon" type="number" min="0" step="100" value="0" oninput="recalcResep()" class="sp-input w-32 h-9 text-right">
+                    <input id="rDiskon" name="diskon" type="number" min="0" step="1" value="0" oninput="recalcResep()" class="sp-input w-32 h-9 text-right">
                 </div>
                 <div class="pt-3 border-t border-gray-200">
                     <div class="text-xs text-gray-500">Estimasi total resep</div>
